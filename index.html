@@ -275,7 +275,12 @@ nav .btn{height:40px;padding:0 18px;font-size:13.5px;border-radius:11px}
   cursor:pointer;
   overflow:hidden;
   box-shadow:0 18px 50px -26px var(--card-glow, transparent);
+  animation:cardFloat 6.5s ease-in-out infinite;
+  will-change:transform;
 }
+.app-card:nth-child(2){animation-delay:-1.6s}
+.app-card:nth-child(3){animation-delay:-3.2s}
+.app-card:nth-child(4){animation-delay:-4.8s}
 .app-card::before{
   content:"";
   position:absolute;
@@ -285,10 +290,34 @@ nav .btn{height:40px;padding:0 18px;font-size:13.5px;border-radius:11px}
   transition:opacity .3s;
   pointer-events:none;
 }
+.app-card::after{
+  content:"";
+  position:absolute;
+  inset:-40% -60%;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);
+  transform:translateX(-120%);
+  animation:cardSweep 5.8s cubic-bezier(.4,0,.2,1) infinite;
+  pointer-events:none;
+}
+.app-card:nth-child(2)::after{animation-delay:1.4s}
+.app-card:nth-child(3)::after{animation-delay:2.8s}
+.app-card:nth-child(4)::after{animation-delay:4.2s}
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0) rotateX(0deg) rotateY(0deg);box-shadow:0 18px 46px -24px var(--card-glow, transparent)}
+  50%{transform:translateY(-6px) rotateX(1.6deg) rotateY(-1.4deg);box-shadow:0 28px 64px -20px var(--card-glow, rgba(234,179,8,.32))}
+}
+@keyframes cardSweep{
+  0%,55%{transform:translateX(-120%)}
+  100%{transform:translateX(120%)}
+}
 .app-card:hover::before{opacity:1}
 .app-card:hover{
+  animation-play-state:paused;
   border-color:var(--card-border-hover, #FACC1588);
   box-shadow:0 30px 70px -22px var(--card-glow, rgba(234,179,8,.32)),0 18px 40px -20px #000;
+}
+@media(prefers-reduced-motion:reduce){
+  .app-card,.app-card::after{animation:none!important}
 }
 .app-card.card-versestream{
   --card-bg:linear-gradient(160deg,#261116 0%,var(--card) 58%);
