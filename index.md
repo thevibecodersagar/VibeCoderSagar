@@ -8,7 +8,7 @@ VibeCoderSagar crafts unique Android & Android TV applications, modern websites,
 
 ### 1. MyTube (v1.0.0) — Android & Android TV App
 - **Dedicated Page:** https://vibecodersagar.com/apps/mytube
-- **Direct GitHub APK (21.1 MB):** https://github.com/vibecoder-sagar/MyTube/releases/latest/download/MyTube.apk
+- **Direct APK (21.1 MB):** https://vibecodersagar.com/downloads/MyTube.apk
 - **Highlights:** Ad-free 4K YouTube playback, SponsorBlock, Shorts, BitChord-inspired Music tab with synced lyrics, Liquid Glass NavBar, 20 custom icons, and fast parallel offline downloads.
 
 ### 2. VerseStream (v2.0) — Android, Android TV & Firestick App
