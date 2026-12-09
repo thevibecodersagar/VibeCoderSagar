@@ -1,20 +1,27 @@
 # VibeCoderSagar
 
-Official hub for Android & TV applications, modern websites, and indie games built by Sagar (VibeCoderSagar).
+> Official studio hub of VibeCoderSagar (vibecodersagar.com) — unique Android & TV applications, modern websites, and indie games with direct verified downloads and dedicated SEO pages.
 
-## Main Pages
-- Home: https://vibecodersagar.com/
-- VerseStream App Page: https://vibecodersagar.com/apps/versestream
-- MyTube App Page: https://vibecodersagar.com/apps/mytube
-- About: https://vibecodersagar.com/about
-- Contact: https://vibecodersagar.com/contact
-- DMCA & Copyright Rules: https://vibecodersagar.com/dmca
-- Privacy Policy: https://vibecodersagar.com/privacy-policy
-- Terms & Conditions: https://vibecodersagar.com/terms-of-use
+VibeCoderSagar builds custom-coded applications, websites, and indie games packed with unique features. Every application has its own dedicated page, direct download link, and DMCA Safe Harbor compliance.
 
-## Featured Applications
-- VerseStream v2.0 (Android, Android TV, Firestick): Client-side multi-media streaming player across 20+ servers.
-  - Dedicated Page: https://vibecodersagar.com/apps/versestream
-  - Direct APK: https://vibecodersagar.com/downloads/VerseStream%20Apk/VerseStream.apk
-- WaveFlix Web Hub: https://waveflix.online
+## Key Links
 
+- [Homepage (HTML)](https://vibecodersagar.com/): Main 3D showcase of apps, websites, and indie games with live download & visitor counters.
+- [Homepage (Markdown)](https://vibecodersagar.com/index.md): Token-efficient Markdown summary of VibeCoderSagar.
+- [XML Sitemap](https://vibecodersagar.com/sitemap.xml): Full index of all public pages.
+- [MCP Server Card](https://vibecodersagar.com/.well-known/mcp/server-card.json): SEP-1649 metadata describing WebMCP tools exposed on the site.
+
+## Applications & Websites
+
+- [MyTube v1.0.0](https://vibecodersagar.com/apps/mytube): Ad-free YouTube + BitChord Music client for Android 8.0+ & Android TV (21.1 MB Universal APK, direct GitHub download).
+- [VerseStream v2.0](https://versestreamapp.com/): Multi-server streaming player for Movies, Series, Anime, Live TV & Music (91.43 MB APK).
+- [WaveFlix Hub](https://waveflix.online): Browser-based streaming web app for PC, Mac, iOS, and Smart TVs.
+
+## Studio, Support & Legal
+
+- [About VibeCoderSagar](https://vibecodersagar.com/about): Studio overview and build philosophy.
+- [Contact & Support](https://vibecodersagar.com/contact): Official Telegram (@viewverseofficial), GitHub, and DMCA email (dmca@versestreamapp.com).
+- [Support / Donate](https://razorpay.me/@sagar143): Optional community support via Razorpay / UPI to keep servers online 24/7.
+- [DMCA & Copyright Rules](https://vibecodersagar.com/dmca): 17 U.S.C. § 512 Safe Harbor compliance.
+- [Privacy Policy](https://vibecodersagar.com/privacy-policy): Minimal data & zero-account policy.
+- [Terms & Conditions](https://vibecodersagar.com/terms-of-use): Terms of use for software and downloads.

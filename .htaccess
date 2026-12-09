@@ -4,6 +4,22 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Serve Markdown when an agent requests Accept: text/markdown on homepage
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^$ index.md [L,T=text/markdown;charset=utf-8]
+
+# Advertise llms.txt, Markdown alternate, and MCP Server Card via Link header on homepage
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|index\.md)$">
+    Header set Link "</llms.txt>; rel=\"llms-txt\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\""
+    Header append Vary Accept
+  </FilesMatch>
+  <FilesMatch "server-card\.json$">
+    Header set Content-Type "application/json; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>
+
 # Serve /sitemap -> sitemap.xml
 RewriteRule ^sitemap/?$ sitemap.xml [L]
 

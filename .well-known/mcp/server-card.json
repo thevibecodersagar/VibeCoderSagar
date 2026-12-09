@@ -1,0 +1,45 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card/sep-1649.json",
+  "name": "vibecodersagar-web-mcp",
+  "version": "1.0.0",
+  "description": "VibeCoderSagar WebMCP & AI Agent discovery server providing app catalog metadata, MyTube & VerseStream direct APK downloads, WaveFlix web links, live site stats, and support/DMCA info.",
+  "homepage": "https://vibecodersagar.com/",
+  "endpoint": "https://vibecodersagar.com/mcp",
+  "transport": {
+    "type": "webmcp",
+    "inBrowser": true
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_vibecodersagar_catalog",
+      "description": "List all featured applications, websites, and indie games published on VibeCoderSagar."
+    },
+    {
+      "name": "get_mytube_info",
+      "description": "Get MyTube v1.0.0 APK details, file size (21.1 MB), features, and direct GitHub download URL."
+    },
+    {
+      "name": "get_versestream_info",
+      "description": "Get VerseStream v2.0 APK details, dedicated site URL (versestreamapp.com), and direct download URL."
+    },
+    {
+      "name": "get_live_site_stats",
+      "description": "Read current live viewers, total visitors, app downloads, and supporter counts displayed on the page."
+    },
+    {
+      "name": "get_support_donate_info",
+      "description": "Get the official Razorpay/UPI donation link and support details for VibeCoderSagar."
+    }
+  ],
+  "documentation": "https://vibecodersagar.com/llms.txt",
+  "contact": "dmca@versestreamapp.com"
+}

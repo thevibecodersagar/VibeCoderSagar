@@ -142,7 +142,12 @@ const server = http.createServer((req, res) => {
     return res.end();
   }
 
-  const filePath = resolveFilePath(req.url || '/');
+  let reqPath = (urlObj.pathname || '/');
+  const acceptHeader = String(req.headers.accept || '').toLowerCase();
+  if ((reqPath === '/' || reqPath === '/index.html') && acceptHeader.includes('text/markdown')) {
+    reqPath = '/index.md';
+  }
+  const filePath = resolveFilePath(reqPath);
   if (filePath === 'FORBIDDEN') {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('403 Forbidden');
@@ -155,6 +160,10 @@ const server = http.createServer((req, res) => {
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
   const headers = { 'Content-Type': contentType };
+  if (urlObj.pathname === '/' || urlObj.pathname === '/index.html') {
+    headers['Link'] = '</llms.txt>; rel="llms-txt", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="mcp-server-card"';
+    headers['Vary'] = 'Accept';
+  }
   if (ext === '.apk') {
     headers['Content-Disposition'] = 'attachment; filename="' + path.basename(filePath) + '"';
   }
