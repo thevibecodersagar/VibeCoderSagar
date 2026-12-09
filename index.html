@@ -275,12 +275,45 @@ nav .btn{height:40px;padding:0 18px;font-size:13.5px;border-radius:11px}
   cursor:pointer;
   overflow:hidden;
   box-shadow:0 18px 50px -26px var(--card-glow, transparent);
-  animation:cardFloat 6.5s ease-in-out infinite;
-  will-change:transform;
+  animation:cardFloat 6s ease-in-out infinite;
 }
-.app-card:nth-child(2){animation-delay:-1.6s}
-.app-card:nth-child(3){animation-delay:-3.2s}
-.app-card:nth-child(4){animation-delay:-4.8s}
+.app-card:nth-child(2){animation-delay:-1.5s}
+.app-card:nth-child(3){animation-delay:-3s}
+.app-card:nth-child(4){animation-delay:-4.5s}
+.app-card::after{
+  content:"";
+  position:absolute;
+  top:-40%;left:-120%;
+  width:70%;height:180%;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.07) 50%,transparent 80%);
+  transform:rotate(12deg);
+  pointer-events:none;
+  animation:cardSheen 6.5s ease-in-out infinite;
+}
+.app-card:nth-child(2)::after{animation-delay:1.6s}
+.app-card:nth-child(3)::after{animation-delay:3.2s}
+.app-card:nth-child(4)::after{animation-delay:4.8s}
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0px);box-shadow:0 16px 44px -26px var(--card-glow, transparent)}
+  50%{transform:translateY(-5px);box-shadow:0 26px 62px -20px var(--card-glow, transparent)}
+}
+@keyframes cardSheen{
+  0%,55%{left:-120%;opacity:0}
+  70%{opacity:1}
+  100%{left:150%;opacity:0}
+}
+@keyframes iconBob{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-4px) scale(1.03)}
+}
+.app-icon,.app-icon-box{animation:iconBob 4.5s ease-in-out infinite}
+.app-card:nth-child(2) .app-icon{animation-delay:-1.1s}
+.app-card:nth-child(3) .app-icon{animation-delay:-2.2s}
+.app-card:nth-child(4) .app-icon-box{animation-delay:-3.3s}
+.app-card:hover{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .app-card,.app-card::after,.app-icon,.app-icon-box{animation:none!important}
+}
 .app-card::before{
   content:"";
   position:absolute;
@@ -290,34 +323,10 @@ nav .btn{height:40px;padding:0 18px;font-size:13.5px;border-radius:11px}
   transition:opacity .3s;
   pointer-events:none;
 }
-.app-card::after{
-  content:"";
-  position:absolute;
-  inset:-40% -60%;
-  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);
-  transform:translateX(-120%);
-  animation:cardSweep 5.8s cubic-bezier(.4,0,.2,1) infinite;
-  pointer-events:none;
-}
-.app-card:nth-child(2)::after{animation-delay:1.4s}
-.app-card:nth-child(3)::after{animation-delay:2.8s}
-.app-card:nth-child(4)::after{animation-delay:4.2s}
-@keyframes cardFloat{
-  0%,100%{transform:translateY(0) rotateX(0deg) rotateY(0deg);box-shadow:0 18px 46px -24px var(--card-glow, transparent)}
-  50%{transform:translateY(-6px) rotateX(1.6deg) rotateY(-1.4deg);box-shadow:0 28px 64px -20px var(--card-glow, rgba(234,179,8,.32))}
-}
-@keyframes cardSweep{
-  0%,55%{transform:translateX(-120%)}
-  100%{transform:translateX(120%)}
-}
 .app-card:hover::before{opacity:1}
 .app-card:hover{
-  animation-play-state:paused;
   border-color:var(--card-border-hover, #FACC1588);
   box-shadow:0 30px 70px -22px var(--card-glow, rgba(234,179,8,.32)),0 18px 40px -20px #000;
-}
-@media(prefers-reduced-motion:reduce){
-  .app-card,.app-card::after{animation:none!important}
 }
 .app-card.card-versestream{
   --card-bg:linear-gradient(160deg,#261116 0%,var(--card) 58%);
@@ -521,16 +530,11 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:var(--bg2
     <h2 class="display">Apps, Websites &amp; Games.</h2>
     <p class="lead">Tap any 3D card to open its dedicated page with full screenshots, installation guide, and direct download links.</p>
 
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:18px 0 24px">
-      <div class="filter-tabs" role="tablist" aria-label="Filter projects" style="margin:0">
-        <button class="on" data-cat="all">All Projects</button>
-        <button data-cat="app">Applications</button>
-        <button data-cat="web">Websites</button>
-        <button data-cat="game">Games</button>
-      </div>
-      <form id="catalog-search-form" toolname="filter_vibecodersagar_projects" tooldescription="Search and filter VibeCoderSagar apps, websites, and indie games by name or keyword." onsubmit="return false;" style="display:flex;align-items:center;gap:8px">
-        <input id="catalog-search-input" name="query" type="search" placeholder="Search apps, sites, games..." aria-label="Search apps, websites, and games" style="height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--tx);font-size:13.5px;outline:none;min-width:210px">
-      </form>
+    <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+      <button class="on" data-cat="all">All Projects</button>
+      <button data-cat="app">Applications</button>
+      <button data-cat="web">Websites</button>
+      <button data-cat="game">Games</button>
     </div>
 
     <div class="catalog-grid" id="catalogGrid">
@@ -841,26 +845,17 @@ document.querySelectorAll('.app-card').forEach((card) => {
   });
 });
 
-// Category Filter Tabs & Declarative Search
-let activeCat = 'all';
-function applyCatalogFilter() {
-  const q = (document.getElementById('catalog-search-input')?.value || '').trim().toLowerCase();
-  document.querySelectorAll('.app-card').forEach((card) => {
-    const catMatch = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
-    const textMatch = !q || card.textContent.toLowerCase().includes(q);
-    card.style.display = (catMatch && textMatch) ? 'flex' : 'none';
-  });
-}
+// Category Filter Tabs
 document.querySelectorAll('.filter-tabs button').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-tabs button').forEach((b) => b.classList.remove('on'));
     btn.classList.add('on');
-    activeCat = btn.getAttribute('data-cat') || 'all';
-    applyCatalogFilter();
+    const cat = btn.getAttribute('data-cat');
+    document.querySelectorAll('.app-card').forEach((card) => {
+      card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+    });
   });
 });
-const searchInput = document.getElementById('catalog-search-input');
-if (searchInput) searchInput.addEventListener('input', applyCatalogFilter);
 
 // Live Synced Download Counters (100% synced with /apps/versestream & /apps/mytube)
 const VS_KEYS = {
