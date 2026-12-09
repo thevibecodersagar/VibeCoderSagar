@@ -1,8 +1,7 @@
 (function () {
-  const POPUNDER_SRC = 'https://abscloud.org/1/0a92c7e0b8307b297a2afa3f9be3a56b';
   const SOCIALBAR_SRC = 'https://bauval.org/14/a86453789d993f8a066d6ab87d8868e7';
 
-  // 1. Protect Download & Donate buttons from Popunder without blocking App Page or element handlers
+  // Protect Download, Visit Site & Donate buttons cleanly
   function protectCriticalActions(e) {
     const el = e.target;
     if (el && el.closest && el.closest('#vcs-unlock-bg')) return;
@@ -15,19 +14,8 @@
       window.__vcsOpenAdUnlock(dlEl);
       return;
     }
-
-    // Allow .app-page-btn to bubble to Popunder, while protecting Download & Donate buttons
-    const safeEl = el && el.closest ? el.closest(
-      '.no-popunder, a[download], a[href*=".apk"], a[href*="razorpay.me"], .vcs-float-donate, .vcs-nav-donate, .vcs-donate-btn'
-    ) : null;
-    if (safeEl) {
-      e.stopPropagation();
-      if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
-    }
   }
-  ['click', 'mousedown', 'pointerdown', 'touchstart'].forEach((evt) => {
-    document.addEventListener(evt, protectCriticalActions, false);
-  });
+  document.addEventListener('click', protectCriticalActions, false);
 
   function loadAdScript(src) {
     const s = document.createElement('script');
@@ -37,11 +25,10 @@
     document.body.appendChild(s);
   }
 
-  // 2. Load Social Bar & Popunder cleanly after initial paint
+  // Load non-blocking Social Bar after initial paint (no Popunder)
   function initDeferredAds() {
     setTimeout(() => {
       loadAdScript(SOCIALBAR_SRC);
-      loadAdScript(POPUNDER_SRC);
     }, 800);
   }
 
