@@ -492,11 +492,16 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:var(--bg2
     <h2 class="display">Apps, Websites &amp; Games.</h2>
     <p class="lead">Tap any 3D card to open its dedicated page with full screenshots, installation guide, and direct download links.</p>
 
-    <div class="filter-tabs" role="tablist" aria-label="Filter projects">
-      <button class="on" data-cat="all">All Projects</button>
-      <button data-cat="app">Applications</button>
-      <button data-cat="web">Websites</button>
-      <button data-cat="game">Games</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:18px 0 24px">
+      <div class="filter-tabs" role="tablist" aria-label="Filter projects" style="margin:0">
+        <button class="on" data-cat="all">All Projects</button>
+        <button data-cat="app">Applications</button>
+        <button data-cat="web">Websites</button>
+        <button data-cat="game">Games</button>
+      </div>
+      <form id="catalog-search-form" toolname="filter_vibecodersagar_projects" tooldescription="Search and filter VibeCoderSagar apps, websites, and indie games by name or keyword." onsubmit="return false;" style="display:flex;align-items:center;gap:8px">
+        <input id="catalog-search-input" name="query" type="search" placeholder="Search apps, sites, games..." aria-label="Search apps, websites, and games" style="height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--tx);font-size:13.5px;outline:none;min-width:210px">
+      </form>
     </div>
 
     <div class="catalog-grid" id="catalogGrid">
@@ -807,17 +812,26 @@ document.querySelectorAll('.app-card').forEach((card) => {
   });
 });
 
-// Category Filter Tabs
+// Category Filter Tabs & Declarative Search
+let activeCat = 'all';
+function applyCatalogFilter() {
+  const q = (document.getElementById('catalog-search-input')?.value || '').trim().toLowerCase();
+  document.querySelectorAll('.app-card').forEach((card) => {
+    const catMatch = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
+    const textMatch = !q || card.textContent.toLowerCase().includes(q);
+    card.style.display = (catMatch && textMatch) ? 'flex' : 'none';
+  });
+}
 document.querySelectorAll('.filter-tabs button').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-tabs button').forEach((b) => b.classList.remove('on'));
     btn.classList.add('on');
-    const cat = btn.getAttribute('data-cat');
-    document.querySelectorAll('.app-card').forEach((card) => {
-      card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'flex' : 'none';
-    });
+    activeCat = btn.getAttribute('data-cat') || 'all';
+    applyCatalogFilter();
   });
 });
+const searchInput = document.getElementById('catalog-search-input');
+if (searchInput) searchInput.addEventListener('input', applyCatalogFilter);
 
 // Live Synced Download Counters (100% synced with /apps/versestream & /apps/mytube)
 const VS_KEYS = {
@@ -1157,77 +1171,85 @@ setInterval(() => {
 })();
 
 // WebMCP Tool Registration for In-Browser AI Agents
-(function registerVibeCoderSagarWebMcpTools() {
-  if (typeof navigator === 'undefined' || !navigator.modelContext || typeof navigator.modelContext.registerTool !== 'function') {
-    return;
-  }
-  const tools = [
-    {
-      name: 'get_vibecodersagar_catalog',
-      description: 'List all featured applications, websites, and indie games published on VibeCoderSagar.',
-      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-      execute: async () => ({
-        studio: 'VibeCoderSagar',
-        url: 'https://vibecodersagar.com/',
-        items: [
-          { name: 'VerseStream', category: 'Android & TV App', version: '2.0', size: '91.43 MB', url: 'https://versestreamapp.com/' },
-          { name: 'MyTube', category: 'Android & TV App', version: '1.0.0', size: '21.1 MB', url: 'https://vibecodersagar.com/apps/mytube' },
-          { name: 'WaveFlix Hub', category: 'Web App / Site', url: 'https://waveflix.online' }
-        ]
-      })
-    },
-    {
-      name: 'get_mytube_info',
-      description: 'Get MyTube v1.0.0 APK details, file size (21.1 MB), features, and direct GitHub download URL.',
-      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-      execute: async () => ({
-        name: 'MyTube',
-        version: '1.0.0',
-        fileSize: '21.1 MB',
-        pageUrl: 'https://vibecodersagar.com/apps/mytube',
-        directGithubDownload: 'https://github.com/vibecoder-sagar/MyTube/releases/latest/download/MyTube.apk',
-        highlights: ['Ad-Free 4K YouTube + SponsorBlock', 'Shorts', 'BitChord Music UI + Synced Lyrics', 'Liquid Glass NavBar', '20 Custom Icons']
-      })
-    },
-    {
-      name: 'get_versestream_info',
-      description: 'Get VerseStream v2.0 APK details, dedicated site URL (versestreamapp.com), and direct download URL.',
-      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-      execute: async () => ({
-        name: 'VerseStream',
-        version: '2.0',
-        fileSize: '91.43 MB',
-        dedicatedSite: 'https://versestreamapp.com/',
-        directDownload: 'https://vibecodersagar.com/downloads/VerseStream%20Apk/VerseStream.apk'
-      })
-    },
-    {
-      name: 'get_live_site_stats',
-      description: 'Read current live viewers, total visitors, app downloads, and supporter counts displayed on the page.',
-      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-      execute: async () => ({
-        liveWatchingNow: document.getElementById('site-live-viewers')?.textContent || '0',
-        totalVisitors: document.getElementById('site-total-visitors')?.textContent || '0',
-        verseStreamDownloads: document.getElementById('home-dl-versestream')?.textContent || '0',
-        myTubeDownloads: document.getElementById('home-dl-mytube')?.textContent || '0',
-        waveFlixLiveVisitors: document.getElementById('home-live-waveflix')?.textContent || '0',
-        waveFlixTotalVisitors: document.getElementById('home-vis-waveflix')?.textContent || '0',
-        supporters: document.querySelector('.live-donate-count')?.textContent || '0'
-      })
-    },
-    {
-      name: 'get_support_donate_info',
-      description: 'Get the official Razorpay/UPI donation link and support details for VibeCoderSagar.',
-      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-      execute: async () => ({
-        donateUrl: 'https://razorpay.me/@sagar143',
-        purpose: 'Keep all apps, games & websites running 24/7, ad-free, and fund new updates and features.'
-      })
+(function initVibeCoderSagarWebMcp() {
+  let registered = false;
+  function registerVibeCoderSagarWebMcpTools() {
+    if (registered) return;
+    if (typeof navigator === 'undefined' || !navigator.modelContext || typeof navigator.modelContext.registerTool !== 'function') {
+      return;
     }
-  ];
-  tools.forEach((tool) => {
-    try { navigator.modelContext.registerTool(tool); } catch (e) {}
-  });
+    registered = true;
+    const tools = [
+      {
+        name: 'get_vibecodersagar_catalog',
+        description: 'List all featured applications, websites, and indie games published on VibeCoderSagar.',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        execute: async () => ({
+          studio: 'VibeCoderSagar',
+          url: 'https://vibecodersagar.com/',
+          items: [
+            { name: 'VerseStream', category: 'Android & TV App', version: '2.0', size: '91.43 MB', url: 'https://versestreamapp.com/' },
+            { name: 'MyTube', category: 'Android & TV App', version: '1.0.0', size: '21.1 MB', url: 'https://vibecodersagar.com/apps/mytube' },
+            { name: 'WaveFlix Hub', category: 'Web App / Site', url: 'https://waveflix.online' }
+          ]
+        })
+      },
+      {
+        name: 'get_mytube_info',
+        description: 'Get MyTube v1.0.0 APK details, file size (21.1 MB), features, and direct GitHub download URL.',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        execute: async () => ({
+          name: 'MyTube',
+          version: '1.0.0',
+          fileSize: '21.1 MB',
+          pageUrl: 'https://vibecodersagar.com/apps/mytube',
+          directGithubDownload: 'https://github.com/vibecoder-sagar/MyTube/releases/latest/download/MyTube.apk',
+          highlights: ['Ad-Free 4K YouTube + SponsorBlock', 'Shorts', 'BitChord Music UI + Synced Lyrics', 'Liquid Glass NavBar', '20 Custom Icons']
+        })
+      },
+      {
+        name: 'get_versestream_info',
+        description: 'Get VerseStream v2.0 APK details, dedicated site URL (versestreamapp.com), and direct download URL.',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        execute: async () => ({
+          name: 'VerseStream',
+          version: '2.0',
+          fileSize: '91.43 MB',
+          dedicatedSite: 'https://versestreamapp.com/',
+          directDownload: 'https://vibecodersagar.com/downloads/VerseStream%20Apk/VerseStream.apk'
+        })
+      },
+      {
+        name: 'get_live_site_stats',
+        description: 'Read current live viewers, total visitors, app downloads, and supporter counts displayed on the page.',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        execute: async () => ({
+          liveWatchingNow: document.getElementById('site-live-viewers')?.textContent || '0',
+          totalVisitors: document.getElementById('site-total-visitors')?.textContent || '0',
+          verseStreamDownloads: document.getElementById('home-dl-versestream')?.textContent || '0',
+          myTubeDownloads: document.getElementById('home-dl-mytube')?.textContent || '0',
+          waveFlixLiveVisitors: document.getElementById('home-live-waveflix')?.textContent || '0',
+          waveFlixTotalVisitors: document.getElementById('home-vis-waveflix')?.textContent || '0',
+          supporters: document.querySelector('.live-donate-count')?.textContent || '0'
+        })
+      },
+      {
+        name: 'get_support_donate_info',
+        description: 'Get the official Razorpay/UPI donation link and support details for VibeCoderSagar.',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        execute: async () => ({
+          donateUrl: 'https://razorpay.me/@sagar143',
+          purpose: 'Keep all apps, games & websites running 24/7, ad-free, and fund new updates and features.'
+        })
+      }
+    ];
+    tools.forEach((tool) => {
+      try { navigator.modelContext.registerTool(tool); } catch (e) {}
+    });
+  }
+  registerVibeCoderSagarWebMcpTools();
+  document.addEventListener('DOMContentLoaded', registerVibeCoderSagarWebMcpTools);
+  window.addEventListener('load', registerVibeCoderSagarWebMcpTools);
 })();
 </script>
 <script defer src="/assets/donate.js"></script>
