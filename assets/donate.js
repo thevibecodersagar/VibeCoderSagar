@@ -346,6 +346,7 @@
             <a class="vcs-unlock-ad-btn" id="vcs-u-ad-btn" href="${SMARTLINK_URL}" target="_blank" rel="noopener noreferrer sponsored">1. Open Sponsor Ad &amp; Start 20s Timer &rarr;</a>
             <button class="vcs-unlock-dl-btn" id="vcs-u-dl-btn" disabled>2. Download ${fileName} (Locked)</button>
           </div>
+          <small style="display:block;margin-top:12px;font-size:11.5px;color:#767082">Using Brave or an AdBlocker? Please allow ads on this site if the sponsor tab is blocked.</small>
         </div>
       `;
       document.body.appendChild(modal);
