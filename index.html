@@ -1515,6 +1515,8 @@ setInterval(() => {
 
   let countedSession = sessionStorage.getItem('vcs_counted') === '1';
 
+  let bestTotal = Number(cachedTotal || 0);
+
   async function pingPresence() {
     const isVisit = !countedSession ? '1' : '0';
     if (!countedSession) sessionStorage.setItem('vcs_counted', '1');
@@ -1525,23 +1527,25 @@ setInterval(() => {
       if (res.ok) {
         const d = await res.json();
         if (liveEl && typeof d.liveViewers === 'number') liveEl.textContent = d.liveViewers.toLocaleString();
-        if (totalEl && typeof d.totalVisitors === 'number') {
-          totalEl.textContent = d.totalVisitors.toLocaleString();
-          localStorage.setItem('dl_cnt_' + SITE_VIS_KEY, d.totalVisitors);
+        if (typeof d.totalVisitors === 'number' && d.totalVisitors > bestTotal) {
+          bestTotal = d.totalVisitors;
+          if (totalEl) totalEl.textContent = bestTotal.toLocaleString();
+          localStorage.setItem('dl_cnt_' + SITE_VIS_KEY, bestTotal);
         }
-        return;
       }
     } catch (e) {}
 
-    // Static hosting fallback via countapi
+    // Always sync persistent countapi total so redeploys never reset Total Visitors
     try {
       const ep = isVisit === '1' ? 'hit' : 'get';
       const r = await fetch('https://countapi.mileshilliard.com/api/v1/' + ep + '/' + SITE_VIS_KEY, { mode: 'cors', cache: 'no-store' });
       if (r.ok) {
         const j = await r.json();
-        if (totalEl && j && j.value !== undefined) {
-          totalEl.textContent = Number(j.value).toLocaleString();
-          localStorage.setItem('dl_cnt_' + SITE_VIS_KEY, j.value);
+        const val = Number(j && j.value);
+        if (!isNaN(val) && val > bestTotal) {
+          bestTotal = val;
+          if (totalEl) totalEl.textContent = bestTotal.toLocaleString();
+          localStorage.setItem('dl_cnt_' + SITE_VIS_KEY, bestTotal);
         }
       }
     } catch (e) {}

@@ -9,7 +9,7 @@ const DATA_DIR = path.join(ROOT, 'data');
 const COUNTS_FILE = path.join(DATA_DIR, 'counts.json');
 const activeViewers = new Map();
 const waveflixVisits = []; // timestamps of WaveFlix visitors within last 3 minutes
-const VIEWER_TTL_MS = 20000;
+const VIEWER_TTL_MS = 45000;
 const WF_ACTIVE_TTL_MS = 180000; // 3 minutes
 
 function pruneViewers() {
@@ -157,15 +157,38 @@ const server = http.createServer((req, res) => {
     return res.end('404 Not Found');
   }
 
+  const stat = fs.statSync(filePath);
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-  const headers = { 'Content-Type': contentType };
+  const headers = {
+    'Content-Type': contentType,
+    'Content-Length': String(stat.size),
+    'Accept-Ranges': 'bytes',
+  };
   if (urlObj.pathname === '/' || urlObj.pathname === '/index.html') {
     headers['Link'] = '</llms.txt>; rel="llms-txt", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="mcp-server-card"';
     headers['Vary'] = 'Accept';
   }
   if (ext === '.apk') {
     headers['Content-Disposition'] = 'attachment; filename="' + path.basename(filePath) + '"';
+  }
+
+  if (req.method === 'HEAD') {
+    res.writeHead(200, headers);
+    return res.end();
+  }
+
+  const range = req.headers.range;
+  if (range && stat.size > 0) {
+    const parts = range.replace(/bytes=/, '').split('-');
+    const start = parseInt(parts[0], 10);
+    const end = parts[1] ? parseInt(parts[1], 10) : stat.size - 1;
+    if (!isNaN(start) && start < stat.size && end < stat.size && start <= end) {
+      headers['Content-Range'] = `bytes ${start}-${end}/${stat.size}`;
+      headers['Content-Length'] = String(end - start + 1);
+      res.writeHead(206, headers);
+      return fs.createReadStream(filePath, { start, end }).pipe(res);
+    }
   }
 
   res.writeHead(200, headers);
