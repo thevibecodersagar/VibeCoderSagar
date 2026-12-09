@@ -1,0 +1,20 @@
+# VibeCoderSagar
+
+Official hub for Android & TV applications, modern websites, and indie games built by Sagar (VibeCoderSagar).
+
+## Main Pages
+- Home: https://vibecodersagar.com/
+- VerseStream App Page: https://vibecodersagar.com/apps/versestream
+- MyTube App Page: https://vibecodersagar.com/apps/mytube
+- About: https://vibecodersagar.com/about
+- Contact: https://vibecodersagar.com/contact
+- DMCA & Copyright Rules: https://vibecodersagar.com/dmca
+- Privacy Policy: https://vibecodersagar.com/privacy-policy
+- Terms & Conditions: https://vibecodersagar.com/terms-of-use
+
+## Featured Applications
+- VerseStream v2.0 (Android, Android TV, Firestick): Client-side multi-media streaming player across 20+ servers.
+  - Dedicated Page: https://vibecodersagar.com/apps/versestream
+  - Direct APK: https://vibecodersagar.com/downloads/VerseStream%20Apk/VerseStream.apk
+- WaveFlix Web Hub: https://waveflix.online
+

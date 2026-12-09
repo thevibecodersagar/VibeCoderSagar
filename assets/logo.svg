@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="vcsGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="52%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#CA8A04"/>
+    </linearGradient>
+    <linearGradient id="vcsBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1709"/>
+      <stop offset="100%" stop-color="#0A0804"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#vcsBg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="28" stroke="url(#vcsGrad)" stroke-opacity="0.55" stroke-width="3"/>
+  <path d="M38 42L22 64L38 86" stroke="url(#vcsGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 42L106 64L90 86" stroke="url(#vcsGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 38L64 88L76 38" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
