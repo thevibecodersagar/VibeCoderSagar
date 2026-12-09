@@ -70,6 +70,7 @@ const MIME_TYPES = {
   '.mp4': 'video/mp4',
   '.apk': 'application/vnd.android.package-archive',
   '.xml': 'application/xml; charset=utf-8',
+  '.xsl': 'application/xslt+xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
 };
@@ -84,6 +85,8 @@ function resolveFilePath(urlPath) {
 
   if (reqPath === '/' || reqPath === '') {
     reqPath = '/index.html';
+  } else if (reqPath === '/sitemap' || reqPath === '/sitemap/') {
+    reqPath = '/sitemap.xml';
   }
 
   const candidate = path.resolve(ROOT, '.' + reqPath);
