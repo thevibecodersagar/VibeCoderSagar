@@ -140,6 +140,18 @@
       var dlBtn = el && el.closest ? el.closest('.no-popunder, a[href*="/downloads/"], a[download]') : null;
       if (dlBtn) {
         if (e.type === 'click') {
+          var isApk = dlBtn.matches('a[download], a[href*=".apk"]');
+          if (isApk && dlBtn.dataset.unlocked !== '1' && typeof window.__vcsOpenAdUnlock === 'function') {
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+            window.__vcsOpenAdUnlock(dlBtn);
+            return;
+          }
+          if (isApk && dlBtn.dataset.unlocked === '1') {
+            setTimeout(function () { delete dlBtn.dataset.unlocked; }, 200);
+            if (typeof window.__vcsTriggerDownloadFeedback === 'function') window.__vcsTriggerDownloadFeedback(dlBtn);
+          }
           var href = dlBtn.getAttribute('href') || '';
           var vKey = dlBtn.getAttribute('data-version') || (
             href.indexOf('/universal/') !== -1 || href.indexOf('VerseStream%20Apk') !== -1 || href.indexOf('VerseStream.apk') !== -1 ? 'universal' :
@@ -1220,5 +1232,5 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 })();
 </script>
-<script defer src="/assets/donate.js"></script></body>
+<script defer src="/assets/donate.js"></script><script defer src="/assets/ads.js"></script></body>
 </html>

@@ -146,9 +146,14 @@
   --tx:#f4f2fa;
   --mut:#a8a2b3;
   --dim:#767082;
-  --v1:#FDE047;
-  --v2:#FACC15;
-  --v3:#CA8A04;
+  --v1:#FF8A00;
+  --v2:#FF6B35;
+  --v3:#FF385C;
+  --btn-tx:#ffffff;
+  --glow1:#FF385C;
+  --glow2:#FF8A00;
+  --ring-col:rgba(255,107,53,.28);
+  --final-bg:#2a0e14;
   --ok:#3ddc97;
   --grad:linear-gradient(135deg,var(--v1),var(--v2) 52%,var(--v3));
 }
@@ -163,8 +168,8 @@ section{padding:52px 0;position:relative}
 h2.display{font-size:clamp(32px,4.6vw,48px);margin:10px 0 12px}
 .lead{color:var(--mut);font-size:17px;max-width:600px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:14px;font-weight:600;font-size:14.5px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:none;white-space:nowrap}
-.btn-p{background:var(--grad);color:#09080e;box-shadow:0 10px 40px -10px rgba(250,204,21,.55),inset 0 1px 0 #ffffff80}
-.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(253,224,71,.72),inset 0 1px 0 #ffffff80}
+.btn-p{background:var(--grad);color:var(--btn-tx);box-shadow:0 10px 40px -10px var(--glow1),inset 0 1px 0 #ffffff60;transition:transform .2s,box-shadow .6s,background .6s,color .4s}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px var(--glow1),inset 0 1px 0 #ffffff80}
 .btn-g{border:1px solid var(--line2);background:#ffffff08;color:var(--tx)}
 .btn-g:hover{background:#ffffff14}
 
@@ -182,12 +187,12 @@ nav .btn{height:40px;padding:0 18px;font-size:13.5px;border-radius:11px}
 /* Hero */
 .hero{padding:96px 0 46px;overflow:hidden;position:relative}
 .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
-.g1{width:620px;height:620px;background:#EAB308;top:-220px;right:-120px;opacity:.24}
-.g2{width:420px;height:420px;background:#FDE047;bottom:-160px;left:-160px;opacity:.14}
+.g1{width:620px;height:620px;background:var(--glow1);top:-220px;right:-120px;opacity:.26;transition:background .8s ease}
+.g2{width:420px;height:420px;background:var(--glow2);bottom:-160px;left:-160px;opacity:.16;transition:background .8s ease}
 .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);opacity:.5}
 .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;position:relative}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border:1px solid var(--line2);border-radius:99px;font-size:13px;color:var(--mut);background:#ffffff06}
-.pill b{background:var(--grad);color:#09080e;font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700}
+.pill b{background:var(--grad);color:var(--btn-tx);font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700;transition:background .6s,color .4s}
 .hero h1{font-size:clamp(38px,5.4vw,68px);margin:16px 0 14px}
 .hero .lead{font-size:17px;max-width:520px}
 .cta{display:flex;gap:12px;margin:22px 0 18px;flex-wrap:wrap}
@@ -207,44 +212,39 @@ nav .btn{height:40px;padding:0 18px;font-size:13.5px;border-radius:11px}
 @keyframes up{to{opacity:1;transform:none}}
 @keyframes sheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
 
-/* 3D Stage */
-.stage{position:relative;height:550px;perspective:1600px;display:grid;place-items:center}
-.rig{position:relative;width:280px;height:540px;transform-style:preserve-3d;transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.aura{position:absolute;inset:-120px -160px;transform:translateZ(-160px);pointer-events:none}
-.aura .ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid #FACC1533;transform:translate(-50%,-50%);animation:spin 40s linear infinite}
-.aura .r1{width:520px;height:520px;border-style:dashed}
-.aura .r2{width:700px;height:700px;border-color:#ffffff12;animation-duration:70s;animation-direction:reverse}
-.aura .r2:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--v1);box-shadow:0 0 20px 4px #FACC15aa;top:50%;left:-5px}
+/* 3D Hero Looping Card Stage */
+.stage{position:relative;height:520px;perspective:1600px;display:grid;place-items:center}
+.rig{position:relative;width:100%;max-width:390px;height:460px;transform-style:preserve-3d;transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center}
+.aura{position:absolute;inset:-90px -110px;transform:translateZ(-160px);pointer-events:none}
+.aura .ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid var(--ring-col);transform:translate(-50%,-50%);animation:spin 40s linear infinite;transition:border-color .8s ease}
+.aura .r1{width:480px;height:480px;border-style:dashed}
+.aura .r2{width:640px;height:640px;border-color:#ffffff12;animation-duration:70s;animation-direction:reverse}
+.aura .r2:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--v1);box-shadow:0 0 20px 4px var(--glow1);top:50%;left:-5px;transition:background .8s,box-shadow .8s}
 .aura .r1:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px #ffffff88;top:-4px;left:50%}
-.aura .bloom{position:absolute;left:50%;top:50%;width:440px;height:440px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#CA8A04 0%,#FACC1548 35%,transparent 70%);filter:blur(32px);animation:breathe 6s ease-in-out infinite}
+.aura .bloom{position:absolute;left:50%;top:50%;width:420px;height:420px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(var(--glow1) 0%,transparent 70%);opacity:.42;filter:blur(38px);animation:breathe 6s ease-in-out infinite;transition:background .8s ease}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes breathe{50%{opacity:.6;transform:translate(-50%,-50%) scale(1.12)}}
-.float-y{position:absolute;inset:0;transform-style:preserve-3d;animation:floaty 7s ease-in-out 1.8s infinite}
-@keyframes floaty{50%{transform:translateY(-12px)}}
-.phone{position:absolute;inset:0;border-radius:48px;background:#050408;padding:11px;box-shadow:0 0 0 1.5px #ffffff26,inset 0 0 0 1.5px #ffffff10,0 60px 120px -30px #EAB30899,0 30px 60px -20px #000;transform:translateY(140px) rotateX(28deg) rotateY(-28deg) scale(.86);opacity:0;animation:enter 1.6s cubic-bezier(.16,1.15,.3,1) .3s forwards}
-@keyframes enter{60%{opacity:1}to{opacity:1;transform:var(--tilt,rotateY(-14deg) rotateX(5deg))}}
-.scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#000}
-.scr video,.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scr:after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,#ffffff2a 50%,transparent 58%);transform:translateX(-70%);animation:glare 1.4s cubic-bezier(.4,0,.2,1) 1.5s forwards;pointer-events:none}
-@keyframes glare{to{transform:translateX(70%)}}
-.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:20px;background:#000;z-index:2}
-
-/* Floating 3D Chips */
-.chip{position:absolute;z-index:3;display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:16px;font-size:12.5px;background:#15121fcc;border:1px solid var(--line2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 24px 50px -16px #000c;white-space:nowrap;opacity:0;animation:pop .9s cubic-bezier(.2,1.4,.3,1) forwards,bob 6s ease-in-out infinite}
-.chip b{display:block;font-weight:600}.chip small{display:block;color:var(--dim);font-size:11px}
-.chip .ic{width:32px;height:32px;border-radius:10px;background:var(--grad);display:grid;place-items:center;flex:none;box-shadow:0 6px 18px -6px #EAB308}
-.chip .ic svg{stroke:#09080e}
-.c1{left:-145px;top:90px;transform:translateZ(90px);animation-delay:1.1s,2s}
-.c2{right:-125px;top:290px;transform:translateZ(130px);animation-delay:1.3s,3s}
-.c3{left:-110px;bottom:65px;transform:translateZ(60px);animation-delay:1.5s,4s;flex-direction:column;align-items:stretch;gap:8px;width:215px}
-.c3 .row{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
-.bar{height:5px;border-radius:9px;background:#ffffff1a;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--grad);animation:fill 2.4s cubic-bezier(.3,.7,.2,1) 2s forwards}
-@keyframes fill{to{width:85%}}
-.tag-live{position:absolute;right:-55px;top:65px;transform:translateZ(40px);font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:99px;background:#fff;color:#000;opacity:0;animation:pop .8s cubic-bezier(.2,1.4,.3,1) 1.7s forwards,bob 5s ease-in-out 2.5s infinite;display:flex;gap:6px;align-items:center}
-.tag-live i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:blink 1.2s ease-in-out infinite}
-@keyframes pop{0%{opacity:0;scale:.6;filter:blur(8px)}to{opacity:1;scale:1;filter:blur(0)}}
-@keyframes bob{50%{translate:0 -9px}}
-@keyframes blink{50%{opacity:.25}}
+@keyframes breathe{50%{opacity:.62;transform:translate(-50%,-50%) scale(1.12)}}
+.hero-deck{position:relative;width:100%;transform-style:preserve-3d}
+.hero-deck .app-card{width:100%;min-height:390px;margin:0;cursor:pointer;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.hero-deck.flip-out .app-card{animation:heroFlipOut .42s cubic-bezier(.55,.05,.75,.5) forwards}
+.hero-deck.flip-in .app-card{animation:heroFlipIn .55s cubic-bezier(.16,1,.3,1) forwards}
+.hero-deck.slow-mo .app-card{animation:heroSlowMo 3.2s ease-in-out forwards}
+@keyframes heroFlipOut{
+  0%{transform:rotateY(0deg) scale(1);opacity:1}
+  100%{transform:rotateY(95deg) scale(.92);opacity:0}
+}
+@keyframes heroFlipIn{
+  0%{transform:rotateY(-95deg) scale(.92);opacity:0}
+  100%{transform:rotateY(-4deg) scale(1);opacity:1}
+}
+@keyframes heroSlowMo{
+  0%{transform:rotateY(-4deg) rotateX(2deg) translateY(0px)}
+  50%{transform:rotateY(4deg) rotateX(-2deg) translateY(-7px)}
+  100%{transform:rotateY(0deg) rotateX(0deg) translateY(0px)}
+}
+.hero-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.hero-dots button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:99px;background:#ffffff2e;transition:width .35s,background .4s}
+.hero-dots button.on{width:24px;background:var(--v1)}
 
 /* Trust Strip */
 .strip{border-block:1px solid var(--line);padding:18px 0;background:var(--bg2)}
@@ -255,7 +255,7 @@ nav .btn{height:40px;padding:0 18px;font-size:13.5px;border-radius:11px}
 /* 3D App & Website Catalog Cards */
 .filter-tabs{display:inline-flex;padding:5px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin:18px 0 24px;flex-wrap:wrap;gap:4px}
 .filter-tabs button{all:unset;cursor:pointer;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:500;color:var(--mut);transition:.2s}
-.filter-tabs button.on{background:var(--grad);color:#09080e;font-weight:700}
+.filter-tabs button.on{background:var(--grad);color:var(--btn-tx);font-weight:700;transition:background .6s,color .4s}
 
 .catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1400px}
 @media(max-width:960px){.catalog-grid{grid-template-columns:repeat(2,1fr)}}
@@ -345,13 +345,94 @@ nav .btn{height:40px;padding:0 18px;font-size:13.5px;border-radius:11px}
 .live-dl-row{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);transform:translateZ(18px)}
 .live-dl-row strong{color:var(--ok);font-weight:700}
 
+/* Playing Card Pop & 3D Flip Transition */
+.flip-backdrop{
+  position:fixed;inset:0;z-index:120;
+  background:radial-gradient(circle at 50% 50%,rgba(20,16,32,.82),rgba(5,4,9,.94));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  opacity:0;transition:opacity .35s ease;
+  pointer-events:auto;
+}
+.flip-backdrop.on{opacity:1}
+.flip-stage{
+  position:fixed;inset:0;z-index:121;
+  perspective:1400px;pointer-events:none;
+}
+.flip-ring{
+  position:fixed;left:50%;top:50%;
+  width:260px;height:260px;border-radius:50%;
+  border:2px solid var(--card-border-hover, var(--v1));
+  box-shadow:0 0 40px var(--card-glow, rgba(250,204,21,.6)),inset 0 0 30px var(--card-glow, rgba(250,204,21,.35));
+  transform:translate(-50%,-50%) scale(.2);opacity:0;
+  animation:ringBurst 1.6s cubic-bezier(.16,1,.3,1) .18s forwards;
+}
+.flip-ring.r2{animation-delay:.48s;border-style:dashed;width:360px;height:360px}
+@keyframes ringBurst{
+  0%{opacity:.95;transform:translate(-50%,-50%) scale(.25) rotate(0deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(2.4) rotate(140deg)}
+}
+.flip-spark{
+  position:fixed;left:50%;top:50%;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--v1);
+  box-shadow:0 0 14px 3px var(--card-glow, #FACC15);
+  opacity:0;
+  animation:sparkFly 1.3s cubic-bezier(.15,.85,.3,1) forwards;
+}
+@keyframes sparkFly{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(0)}
+}
+.flip-card-wrap{
+  position:fixed;
+  transform-style:preserve-3d;
+  transition:top .5s cubic-bezier(.18,.9,.22,1),left .5s cubic-bezier(.18,.9,.22,1),width .5s cubic-bezier(.18,.9,.22,1),height .5s cubic-bezier(.18,.9,.22,1);
+}
+.flip-card-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  animation:taasFlip 2.5s linear forwards;
+}
+.flip-face{
+  position:absolute;inset:0;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:26px;overflow:hidden;
+}
+.flip-face.back{
+  transform:rotateY(180deg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:28px;text-align:center;
+  background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.08),transparent 60%),var(--card-bg, linear-gradient(160deg,#181523,#0d0b14));
+  border:2px solid var(--card-border-hover, var(--v1));
+  box-shadow:0 0 70px -10px var(--card-glow, rgba(250,204,21,.75)),inset 0 0 40px -15px var(--card-glow, rgba(250,204,21,.45));
+}
+.flip-face.back .holo-ring{
+  position:absolute;width:230px;height:230px;border-radius:50%;
+  border:1.5px dashed var(--card-border-hover, var(--v1));
+  opacity:.45;animation:spin 6s linear infinite;pointer-events:none;
+}
+.flip-face.back img{width:88px;height:88px;border-radius:24px;box-shadow:0 18px 46px -8px var(--icon-glow, rgba(250,204,21,.75));position:relative;z-index:1}
+.flip-face.back b{font-family:"Dela Gothic One",sans-serif;font-size:25px;color:#fff;position:relative;z-index:1}
+.flip-face.back small{font-size:13px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:1}
+.flip-prog{width:140px;height:4px;border-radius:99px;background:#ffffff1a;overflow:hidden;position:relative;z-index:1}
+.flip-prog i{display:block;height:100%;width:0;background:var(--grad);animation:fillProg 2.1s ease-out .2s forwards}
+@keyframes fillProg{to{width:100%}}
+@keyframes taasFlip{
+  0%{transform:scale(1) rotateY(0deg) rotateX(0deg) rotateZ(0deg);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
+  16%{transform:scale(1.12) rotateY(0deg) rotateX(10deg) rotateZ(-3deg);animation-timing-function:ease-in-out}
+  38%{transform:scale(1.16) rotateY(180deg) rotateX(-6deg) rotateZ(2deg);animation-timing-function:ease-in-out}
+  62%{transform:scale(1.15) rotateY(540deg) rotateX(5deg) rotateZ(-2deg);animation-timing-function:ease-out}
+  84%{transform:scale(1.12) rotateY(720deg) rotateX(0deg) rotateZ(0deg);opacity:1;animation-timing-function:ease-in}
+  100%{transform:scale(1.36) rotateY(720deg);opacity:0}
+}
+
 /* Bento Capabilities */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:26px}
 .cell{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
-.cell:hover{border-color:#FACC1555;transform:translateY(-3px)}
+.cell:hover{border-color:var(--v1);transform:translateY(-3px)}
 .cell h3{font-size:18px;font-weight:600;margin:12px 0 6px}
 .cell p{color:var(--mut);font-size:14px}
-.cell .ic{width:42px;height:42px;border-radius:12px;background:#EAB3081f;border:1px solid #FACC1533;display:grid;place-items:center;color:var(--v1)}
+.cell .ic{width:42px;height:42px;border-radius:12px;background:var(--ring-col);border:1px solid var(--v1);display:grid;place-items:center;color:var(--v1);transition:color .6s,background .6s,border-color .6s}
 .s3{grid-column:span 3}.s2{grid-column:span 2}
 @media(max-width:900px){.s3,.s2{grid-column:span 6}}
 
@@ -366,7 +447,7 @@ nav .btn{height:40px;padding:0 18px;font-size:13.5px;border-radius:11px}
 /* FAQ */
 .faq{margin-top:22px;display:grid;gap:10px;max-width:860px}
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;transition:border-color .2s}
-details[open]{border-color:#FACC1555}
+details[open]{border-color:var(--v1)}
 summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:22px;color:var(--v1);font-weight:400}
@@ -374,7 +455,7 @@ details[open] summary::after{content:"−"}
 details p{margin-top:10px;color:var(--mut);font-size:14px}
 
 /* Final CTA & Footer */
-.final{background:radial-gradient(ellipse at 50% 0%,#2e2308,var(--bg2) 70%);border:1px solid var(--line2);border-radius:28px;padding:46px 28px;text-align:center}
+.final{background:radial-gradient(ellipse at 50% 0%,var(--final-bg),var(--bg2) 70%);border:1px solid var(--line2);border-radius:28px;padding:46px 28px;text-align:center;transition:background .8s ease}
 .final .cta{justify-content:center;margin-bottom:0}
 footer{border-top:1px solid var(--line);padding:40px 0 28px;background:var(--bg2)}
 .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid var(--line)}
@@ -393,12 +474,10 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:var(--bg2
 }
 @media(max-width:560px){
   .hero h1{font-size:clamp(33px,10.2vw,52px)}
-  .stage{height:450px;width:100%}
-  .rig{width:212px;height:420px;--tilt:rotateY(-7deg) rotateX(3deg)}
-  .phone{border-radius:36px;padding:8px}.scr{border-radius:29px}.island{width:62px;height:17px;top:7px}
-  .aura{inset:-60px -90px}.aura .r1{width:360px;height:360px}.aura .r2{width:480px;height:480px}.aura .bloom{width:300px;height:300px}
-  .c1{left:-56px;top:64px}.c2{right:-52px;top:240px}.c3{left:-30px;bottom:30px;width:155px}
-  .tag-live{right:-16px;top:24px;font-size:9.5px}
+  .stage{height:auto;width:100%;margin-top:26px}
+  .rig{height:auto;max-width:100%}
+  .hero-deck .app-card{min-height:340px;padding:22px}
+  .aura{inset:-40px -60px}.aura .r1{width:320px;height:320px}.aura .r2{width:440px;height:440px}.aura .bloom{width:280px;height:280px}
   section{padding:68px 0}
 }
 </style>
@@ -446,31 +525,12 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:var(--bg2
       </div>
     </div>
 
-    <div class="stage" aria-hidden="true">
+    <div class="stage">
       <div class="rig" id="rig">
         <div class="aura"><div class="bloom"></div><div class="ring r1"></div><div class="ring r2"></div></div>
-        <div class="float-y">
-          <div class="phone">
-            <div class="scr">
-              <img src="assets/versestream/app-screenshots/home_screen.jpg" alt="VerseStream App Preview">
-              <video src="assets/versestream/videos/hero-preview.mp4" autoplay muted playsinline loop preload="auto" poster="assets/versestream/app-screenshots/home_screen.jpg"></video>
-              <div class="island"></div>
-            </div>
-          </div>
-          <div class="chip c1">
-            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
-            <span><b>Unique Features</b><small>Custom-Engineered UX</small></span>
-          </div>
-          <div class="chip c2">
-            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-            <span><b>Apps, Games &amp; Web</b><small>Android, TV &amp; Browser</small></span>
-          </div>
-          <div class="chip c3">
-            <div class="row"><b style="color:var(--tx);font-size:12.5px">VibeCoderSagar</b><span>3D Crafted</span></div>
-            <div class="bar"><i></i></div>
-            <div class="row"><span>Apps · Games · Websites</span><span>Live</span></div>
-          </div>
-          <div class="tag-live"><i></i>UNIQUE</div>
+        <div style="width:100%;position:relative;z-index:2">
+          <div class="hero-deck slow-mo" id="heroDeck"></div>
+          <div class="hero-dots" id="heroDots" aria-label="Featured cards indicator"></div>
         </div>
       </div>
     </div>
@@ -501,7 +561,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:var(--bg2
 
     <div class="catalog-grid" id="catalogGrid">
       <!-- VerseStream App Card -->
-      <article class="app-card card-versestream" data-cat="app" data-href="https://versestreamapp.com/" data-external="true">
+      <article class="app-card card-versestream" data-cat="app" data-href="https://versestreamapp.com/" data-preview="/apps/versestream" data-external="true">
         <div>
           <div class="app-top">
             <img class="app-icon" src="assets/versestream/logo.png" alt="VerseStream App Icon">
@@ -520,13 +580,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:var(--bg2
         </div>
         <div class="app-actions">
           <a class="btn btn-p" id="home-btn-versestream" href="/downloads/VerseStream%20Apk/VerseStream.apk?v=92" download="VerseStream.apk" onclick="event.stopPropagation(); recordAppDownload('versestream')">Download Now</a>
-          <a class="btn btn-g" href="https://versestreamapp.com/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">App Page</a>
+          <a class="btn btn-g app-page-btn" href="https://versestreamapp.com/">App Page</a>
         </div>
         <div class="live-dl-row"><i class="dot"></i>Live Downloads: <strong id="home-dl-versestream">0</strong></div>
       </article>
 
       <!-- MyTube App Card -->
-      <article class="app-card card-mytube" data-cat="app" data-href="/apps/mytube">
+      <article class="app-card card-mytube" data-cat="app" data-href="/apps/mytube" data-preview="/apps/mytube">
         <div>
           <div class="app-top">
             <img class="app-icon" src="assets/mytube/logo.svg" alt="MyTube App Icon">
@@ -545,7 +605,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:var(--bg2
         </div>
         <div class="app-actions">
           <a class="btn btn-p" id="home-btn-mytube" href="https://github.com/vibecoder-sagar/MyTube/releases/latest/download/MyTube.apk" download="MyTube.apk" onclick="event.stopPropagation(); recordAppDownload('mytube')">Download Now</a>
-          <a class="btn btn-g" href="/apps/mytube" onclick="event.stopPropagation()">App Page</a>
+          <a class="btn btn-g app-page-btn" href="/apps/mytube">App Page</a>
         </div>
         <div class="live-dl-row"><i class="dot"></i>Live Downloads: <strong id="home-dl-mytube">0</strong></div>
       </article>
@@ -568,7 +628,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:var(--bg2
           </div>
         </div>
         <div class="app-actions">
-          <a class="btn btn-p" id="home-btn-waveflix" href="https://waveflix.online" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); recordSiteVisit('waveflix')">Visit Site</a>
+          <a class="btn btn-p visit-site-btn" id="home-btn-waveflix" data-site-name="WaveFlix Hub" href="https://waveflix.online" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); recordSiteVisit('waveflix')">Visit Site</a>
         </div>
         <div class="live-dl-row" style="justify-content:space-between;flex-wrap:wrap">
           <span style="display:inline-flex;align-items:center;gap:7px"><i class="dot"></i>Live Visitors: <strong id="home-live-waveflix">0</strong></span>
@@ -616,6 +676,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:var(--bg2
         <a class="vcs-donate-btn" href="https://razorpay.me/@sagar143" target="_blank" rel="noopener noreferrer">&#10084; Donate via Razorpay / UPI</a>
         <span class="vcs-donate-meta"><i class="vcs-dot"></i>Live Supporters: <strong class="live-donate-count">0</strong></span>
       </div>
+    </div>
+    <div style="margin-top:14px;padding:16px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:#ffffff12;color:var(--mut)">Sponsored</span>
+        <span style="font-size:14px;color:var(--mut)">Support free hosting by checking out our featured partner offer.</span>
+      </div>
+      <a class="btn btn-g no-popunder" href="https://araplhn.org/4/340ed5b2b5d244aa8dab440499b17988" target="_blank" rel="noopener noreferrer sponsored" style="height:40px;padding:0 18px;font-size:13.5px;border-radius:11px">Visit Partner &rarr;</a>
     </div>
   </div>
 </section>
@@ -778,9 +845,194 @@ if (rig && window.matchMedia('(pointer:fine)').matches) {
   }, { passive: true });
 }
 
+// Synthesized Web Audio API Card Flip Sound Effects (synced 1:1 with taasFlip keyframes)
+function playCardFlipSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    if (ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime;
+
+    function playSnap(at, pitch, vol) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(pitch, at);
+      osc.frequency.exponentialRampToValueAtTime(55, at + 0.055);
+      g.gain.setValueAtTime(vol, at);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 0.06);
+      osc.connect(g).connect(ctx.destination);
+      osc.start(at);
+      osc.stop(at + 0.065);
+    }
+
+    function spawnWhoosh(startAt, dur, fStart, fPeak, vol) {
+      const bufSize = Math.floor(ctx.sampleRate * dur);
+      const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.Q.value = 2.0;
+      filter.frequency.setValueAtTime(fStart, startAt);
+      filter.frequency.exponentialRampToValueAtTime(fPeak, startAt + dur * 0.5);
+      filter.frequency.exponentialRampToValueAtTime(fStart * 0.85, startAt + dur);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, startAt);
+      gain.gain.linearRampToValueAtTime(vol, startAt + dur * 0.5);
+      gain.gain.exponentialRampToValueAtTime(0.001, startAt + dur);
+
+      noise.connect(filter).connect(gain).connect(ctx.destination);
+      noise.start(startAt);
+      noise.stop(startAt + dur + 0.02);
+    }
+
+    // 0.00s: Card Pop off grid (0% -> 16%)
+    playSnap(now, 260, 0.34);
+
+    // 0.40s -> 0.95s: Flip 1 (0 -> 180 deg, peaks at 0.67s)
+    spawnWhoosh(now + 0.40, 0.52, 300, 2100, 0.24);
+    playSnap(now + 0.94, 190, 0.16);
+
+    // 0.95s -> 1.55s: Flip 2 (180 -> 540 deg, peaks at 1.25s)
+    spawnWhoosh(now + 0.96, 0.56, 360, 2700, 0.28);
+
+    // 1.55s -> 2.10s: Flip 3 (540 -> 720 deg, peaks at 1.82s)
+    spawnWhoosh(now + 1.55, 0.52, 340, 2300, 0.22);
+
+    // 2.10s: Card Locks at 720 deg + Portal Zoom Chime (84% -> 100%)
+    playSnap(now + 2.10, 320, 0.22);
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      const t = now + 2.10 + idx * 0.04;
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.09, t + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+      osc.connect(g).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.40);
+    });
+  } catch (e) {}
+}
+
+// Playing Card Pop & 3D Flip Navigation for App Page
+let isFlipping = false;
+function launchCardFlip(card, targetUrl) {
+  if (isFlipping || !card || !targetUrl) return;
+  isFlipping = true;
+  playCardFlipSound();
+
+  const rect = card.getBoundingClientRect();
+  const cardClass = Array.from(card.classList).filter(c => c.startsWith('card-')).join(' ');
+  const backdrop = document.createElement('div');
+  backdrop.className = 'flip-backdrop';
+
+  const stage = document.createElement('div');
+  stage.className = 'flip-stage ' + cardClass;
+
+  // Shockwave rings
+  const ring1 = document.createElement('div');
+  ring1.className = 'flip-ring ' + cardClass;
+  const ring2 = document.createElement('div');
+  ring2.className = 'flip-ring r2 ' + cardClass;
+  stage.appendChild(ring1);
+  stage.appendChild(ring2);
+
+  // 18 radial 3D sparks
+  for (let i = 0; i < 18; i++) {
+    const spark = document.createElement('div');
+    spark.className = 'flip-spark ' + cardClass;
+    const angle = (Math.PI * 2 * i) / 18 + (Math.random() * 0.25);
+    const dist = 160 + Math.random() * 190;
+    spark.style.setProperty('--tx', Math.round(Math.cos(angle) * dist) + 'px');
+    spark.style.setProperty('--ty', Math.round(Math.sin(angle) * dist) + 'px');
+    spark.style.animationDelay = (0.18 + Math.random() * 0.25).toFixed(2) + 's';
+    stage.appendChild(spark);
+  }
+
+  const wrap = document.createElement('div');
+  wrap.className = 'flip-card-wrap';
+  wrap.style.top = rect.top + 'px';
+  wrap.style.left = rect.left + 'px';
+  wrap.style.width = rect.width + 'px';
+  wrap.style.height = rect.height + 'px';
+
+  const inner = document.createElement('div');
+  inner.className = 'flip-card-inner';
+
+  // Front face clone
+  const front = card.cloneNode(true);
+  front.classList.add('flip-face');
+  front.style.margin = '0';
+  front.style.width = '100%';
+  front.style.height = '100%';
+  front.style.transform = 'none';
+
+  // Back face (3D holographic playing card back)
+  const back = document.createElement('div');
+  back.className = 'flip-face back ' + cardClass;
+  const holo = document.createElement('div');
+  holo.className = 'holo-ring';
+  back.appendChild(holo);
+
+  const appImg = card.querySelector('.app-icon');
+  const appTitle = card.querySelector('h3')?.textContent || 'App';
+  if (appImg) {
+    const imgClone = document.createElement('img');
+    imgClone.src = appImg.src;
+    imgClone.alt = appTitle;
+    back.appendChild(imgClone);
+  }
+  const bEl = document.createElement('b');
+  bEl.textContent = appTitle;
+  const sEl = document.createElement('small');
+  sEl.textContent = 'Launching Experience';
+  const prog = document.createElement('div');
+  prog.className = 'flip-prog';
+  prog.innerHTML = '<i></i>';
+  back.appendChild(bEl);
+  back.appendChild(sEl);
+  back.appendChild(prog);
+
+  inner.appendChild(front);
+  inner.appendChild(back);
+  wrap.appendChild(inner);
+  stage.appendChild(wrap);
+  document.body.appendChild(backdrop);
+  document.body.appendChild(stage);
+
+  card.style.opacity = '0';
+  requestAnimationFrame(() => {
+    backdrop.classList.add('on');
+    const targetTop = Math.max(24, (window.innerHeight - rect.height) / 2);
+    const targetLeft = Math.max(16, (window.innerWidth - rect.width) / 2);
+    wrap.style.top = targetTop + 'px';
+    wrap.style.left = targetLeft + 'px';
+  });
+
+  setTimeout(() => {
+    window.location.href = targetUrl;
+  }, 2500);
+}
+
+window.addEventListener('pageshow', () => {
+  isFlipping = false;
+  document.querySelectorAll('.flip-backdrop, .flip-stage').forEach(el => el.remove());
+  document.querySelectorAll('.app-card').forEach(c => { c.style.opacity = ''; });
+});
+
 // 3D Tilt & Glare on App Cards + Click Navigation
 document.querySelectorAll('.app-card').forEach((card) => {
   card.addEventListener('mousemove', (e) => {
+    if (isFlipping) return;
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -797,15 +1049,168 @@ document.querySelectorAll('.app-card').forEach((card) => {
     const href = card.getAttribute('data-href');
     if (!href) return;
     if (card.getAttribute('data-cat') === 'web') {
+      const vBtn = card.querySelector('.visit-site-btn');
+      if (vBtn && typeof window.__vcsOpenAdUnlock === 'function') {
+        window.__vcsOpenAdUnlock(vBtn);
+        return;
+      }
       recordSiteVisit('waveflix');
-    }
-    if (card.getAttribute('data-external') === 'true') {
       window.open(href, '_blank', 'noopener,noreferrer');
-    } else {
-      window.location.href = href;
+      return;
     }
+    if (card.getAttribute('data-cat') === 'app') {
+      launchCardFlip(card, href);
+      return;
+    }
+    window.location.href = href;
   });
 });
+
+document.querySelectorAll('.app-page-btn').forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const card = btn.closest('.app-card');
+    const href = btn.getAttribute('href');
+    launchCardFlip(card, href);
+  });
+});
+
+// Hero 3D Looping Card Deck + Dynamic Site-Wide Color Sync
+(function initHeroCardDeck() {
+  const deck = document.getElementById('heroDeck');
+  const dotsEl = document.getElementById('heroDots');
+  const sourceCards = Array.from(document.querySelectorAll('#catalogGrid .app-card'));
+  if (!deck || !dotsEl || sourceCards.length === 0) return;
+
+  const THEMES = {
+    'card-versestream': {
+      v1: '#FF8A00', v2: '#FF6B35', v3: '#FF385C', btnTx: '#ffffff',
+      glow1: '#FF385C', glow2: '#FF8A00', ring: 'rgba(255,107,53,.28)', finalBg: '#2a0e14'
+    },
+    'card-mytube': {
+      v1: '#FF3B30', v2: '#FF0000', v3: '#B80016', btnTx: '#ffffff',
+      glow1: '#FF0000', glow2: '#FF3B30', ring: 'rgba(255,0,0,.28)', finalBg: '#28070a'
+    },
+    'card-waveflix': {
+      v1: '#EC4899', v2: '#8B5CF6', v3: '#06B6D4', btnTx: '#ffffff',
+      glow1: '#8B5CF6', glow2: '#06B6D4', ring: 'rgba(139,92,246,.30)', finalBg: '#1b102b'
+    },
+    'card-games': {
+      v1: '#FDE047', v2: '#FACC15', v3: '#CA8A04', btnTx: '#09080e',
+      glow1: '#EAB308', glow2: '#FDE047', ring: 'rgba(250,204,21,.28)', finalBg: '#2e2308'
+    }
+  };
+
+  function applySiteTheme(cardEl) {
+    const cls = Array.from(cardEl.classList).find(c => THEMES[c]) || 'card-games';
+    const t = THEMES[cls];
+    const r = document.documentElement.style;
+    r.setProperty('--v1', t.v1);
+    r.setProperty('--v2', t.v2);
+    r.setProperty('--v3', t.v3);
+    r.setProperty('--btn-tx', t.btnTx);
+    r.setProperty('--glow1', t.glow1);
+    r.setProperty('--glow2', t.glow2);
+    r.setProperty('--ring-col', t.ring);
+    r.setProperty('--final-bg', t.finalBg);
+  }
+
+  let idx = 0;
+  let paused = false;
+  let timer = null;
+
+  dotsEl.innerHTML = '';
+  sourceCards.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Show card ' + (i + 1));
+    b.addEventListener('click', () => {
+      if (i !== idx) flipTo(i);
+    });
+    dotsEl.appendChild(b);
+  });
+
+  function renderCard(i) {
+    const src = sourceCards[i];
+    const clone = src.cloneNode(true);
+    clone.querySelectorAll('[id]').forEach(el => {
+      el.setAttribute('data-sync-id', el.id);
+      el.removeAttribute('id');
+    });
+    clone.addEventListener('click', () => {
+      const href = clone.getAttribute('data-href');
+      if (!href) return;
+      if (clone.getAttribute('data-cat') === 'web') {
+        const vBtn = clone.querySelector('.visit-site-btn');
+        if (vBtn && typeof window.__vcsOpenAdUnlock === 'function') {
+          window.__vcsOpenAdUnlock(vBtn);
+          return;
+        }
+        recordSiteVisit('waveflix');
+        window.open(href, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if (clone.getAttribute('data-cat') === 'app') {
+        launchCardFlip(clone, href);
+        return;
+      }
+      window.location.href = href;
+    });
+    clone.querySelectorAll('.app-page-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        launchCardFlip(clone, btn.getAttribute('href'));
+      });
+    });
+
+    deck.innerHTML = '';
+    deck.appendChild(clone);
+    syncCloneCounts();
+    applySiteTheme(src);
+    Array.from(dotsEl.children).forEach((d, di) => d.classList.toggle('on', di === i));
+  }
+
+  function syncCloneCounts() {
+    deck.querySelectorAll('[data-sync-id]').forEach(el => {
+      const target = document.getElementById(el.getAttribute('data-sync-id'));
+      if (target) el.textContent = target.textContent;
+    });
+  }
+  setInterval(syncCloneCounts, 1000);
+
+  function flipTo(nextIdx) {
+    clearTimeout(timer);
+    deck.classList.remove('flip-in', 'slow-mo');
+    deck.classList.add('flip-out');
+    setTimeout(() => {
+      idx = nextIdx;
+      renderCard(idx);
+      deck.classList.remove('flip-out');
+      deck.classList.add('flip-in');
+      setTimeout(() => {
+        deck.classList.remove('flip-in');
+        deck.classList.add('slow-mo');
+        scheduleNext();
+      }, 550);
+    }, 420);
+  }
+
+  function scheduleNext() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (!paused && !isFlipping && document.visibilityState === 'visible') {
+        flipTo((idx + 1) % sourceCards.length);
+      } else {
+        scheduleNext();
+      }
+    }, 3200);
+  }
+
+  deck.addEventListener('mouseenter', () => { paused = true; });
+  deck.addEventListener('mouseleave', () => { paused = false; });
+
+  renderCard(0);
+  scheduleNext();
+})();
 
 // Category Filter Tabs
 document.querySelectorAll('.filter-tabs button').forEach((btn) => {
@@ -1239,6 +1644,7 @@ setInterval(() => {
 })();
 </script>
 <script defer src="/assets/donate.js"></script>
+<script defer src="/assets/ads.js"></script>
 </body>
 </html>
 

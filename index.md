@@ -28,3 +28,4 @@ VibeCoderSagar crafts unique Android & Android TV applications, modern websites,
 - **DMCA Policy:** https://vibecodersagar.com/dmca (17 U.S.C. § 512 Safe Harbor)
 - **Privacy Policy:** https://vibecodersagar.com/privacy-policy
 - **Terms & Conditions:** https://vibecodersagar.com/terms-of-use
+
