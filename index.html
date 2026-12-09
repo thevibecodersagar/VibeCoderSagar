@@ -275,44 +275,6 @@ nav .btn{height:40px;padding:0 18px;font-size:13.5px;border-radius:11px}
   cursor:pointer;
   overflow:hidden;
   box-shadow:0 18px 50px -26px var(--card-glow, transparent);
-  animation:cardFloat 6s ease-in-out infinite;
-}
-.app-card:nth-child(2){animation-delay:-1.5s}
-.app-card:nth-child(3){animation-delay:-3s}
-.app-card:nth-child(4){animation-delay:-4.5s}
-.app-card::after{
-  content:"";
-  position:absolute;
-  top:-40%;left:-120%;
-  width:70%;height:180%;
-  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.07) 50%,transparent 80%);
-  transform:rotate(12deg);
-  pointer-events:none;
-  animation:cardSheen 6.5s ease-in-out infinite;
-}
-.app-card:nth-child(2)::after{animation-delay:1.6s}
-.app-card:nth-child(3)::after{animation-delay:3.2s}
-.app-card:nth-child(4)::after{animation-delay:4.8s}
-@keyframes cardFloat{
-  0%,100%{transform:translateY(0px);box-shadow:0 16px 44px -26px var(--card-glow, transparent)}
-  50%{transform:translateY(-5px);box-shadow:0 26px 62px -20px var(--card-glow, transparent)}
-}
-@keyframes cardSheen{
-  0%,55%{left:-120%;opacity:0}
-  70%{opacity:1}
-  100%{left:150%;opacity:0}
-}
-@keyframes iconBob{
-  0%,100%{transform:translateY(0) scale(1)}
-  50%{transform:translateY(-4px) scale(1.03)}
-}
-.app-icon,.app-icon-box{animation:iconBob 4.5s ease-in-out infinite}
-.app-card:nth-child(2) .app-icon{animation-delay:-1.1s}
-.app-card:nth-child(3) .app-icon{animation-delay:-2.2s}
-.app-card:nth-child(4) .app-icon-box{animation-delay:-3.3s}
-.app-card:hover{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){
-  .app-card,.app-card::after,.app-icon,.app-icon-box{animation:none!important}
 }
 .app-card::before{
   content:"";
