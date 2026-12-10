@@ -1,5 +1,26 @@
 User-agent: *
 Allow: /
+Disallow: /apps/_template
+Disallow: /apps/_template.html
 Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+# Explicitly allow Search & AI Search Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
 
 Sitemap: https://vibecodersagar.com/sitemap.xml

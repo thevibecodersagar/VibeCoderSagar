@@ -10,6 +10,11 @@ RewriteRule ^$ index.md [L,T=text/markdown;charset=utf-8]
 
 # Advertise llms.txt, Markdown alternate, and MCP Server Card via Link header on homepage
 <IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   <FilesMatch "^(index\.html|index\.md)$">
     Header set Link "</llms.txt>; rel=\"llms-txt\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\""
     Header append Vary Accept
